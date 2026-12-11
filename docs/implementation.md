@@ -1,16 +1,21 @@
-# Implementation and acceptance
+# Fonctionnement et validation
 
-The source is the latest complete user-supplied implementation, preserved without edits, including French comments and on-device text. It is not labelled a verified stable release.
+Le programme principal est la dernière version complète fournie par l’utilisateur. Il est conservé sans modification, avec ses commentaires et textes d’écran français. Il n’est pas présenté comme une version dont la stabilité serait validée.
 
-`gererBouton` debounces RESET for 30 ms and handles a 350 ms single-click waiting window and a 1500 ms long press. Double press enters HEURES from HORLOGE, then alternates HEURES/MINUTES. Single press increments the selected value. Long press saves and exits editing. STOP is checked as a level without debounce; it silences sound and marks a matching minute as handled. There is no inactivity exit timer.
+## Boutons et états
+`gererBouton` applique un anti-rebond de 30 ms sur RESET, une attente de 350 ms pour l’appui simple et un seuil de 1 500 ms pour l’appui long. Un double appui passe de HORLOGE à HEURES, puis alterne HEURES et MINUTES. Un appui simple incrémente la valeur sélectionnée. Un appui long enregistre et quitte le réglage. STOP est lu directement, sans anti-rebond : il coupe le son et marque la minute correspondante comme traitée. Aucun délai d’inactivité ne ferme le menu.
 
-`gererAlarme` matches hour/minute and stores the absolute handled minute in RAM. Editing suppresses ringing. Ringing alternates 500 ms HIGH/LOW and ends after 60 seconds. `sauvegarderAlarme` updates EEPROM bytes 0/1 and marker 0xA5 at byte 2. This write sequence is not transactional. Restarting during a matching minute can retrigger because the handled minute is not persisted.
+## Alarme et sauvegarde
+`gererAlarme` compare heures et minutes et garde la minute absolue déjà traitée en RAM. Le réglage empêche la sonnerie. Celle-ci alterne HIGH et LOW toutes les 500 ms et s’arrête après 60 secondes. `sauvegarderAlarme` écrit heures et minutes aux adresses EEPROM 0 et 1, puis le marqueur 0xA5 à l’adresse 2. Cette séquence n’est pas transactionnelle. Redémarrer pendant la minute de l’alarme peut relancer la sonnerie, car la minute déjà traitée n’est pas persistante.
 
-RTC starts running and is set to compilation time if invalid or older than compilation. It does not correct a clock ahead of compilation. `afficherEcran` draws date, time, alarm and status every 150 ms when recovery is inactive. `afficherDeuxChiffres` supplies leading zeros.
+## Horloge et affichage
+Le RTC est démarré et réglé sur l’heure de compilation si sa date est invalide ou antérieure à celle-ci. Cette logique ne corrige pas une horloge en avance. `afficherEcran` dessine date, heure, alarme et état toutes les 150 ms hors récupération. `afficherDeuxChiffres` ajoute le zéro initial.
 
-`verifierOLED` responds to Wire timeout flags, suspends drawing and retries no more often than once a second, probing 0x3C before reinitializing. Timeout is 25000 microseconds per Wire operation, not a bound for the entire loop. Initial allocation failure deliberately stops forever with LED HIGH. OLED absence with NACK alone may not set the timeout flag. Recovery happens before STOP handling and can delay button response. No watchdog or guaranteed recovery from a physically stuck bus is implemented. LED is a loop heartbeat, not synchronized with the alarm.
+## Récupération et limites
+`verifierOLED` réagit au drapeau de dépassement du délai Wire, suspend l’affichage et espace les tentatives d’au moins une seconde. Il interroge 0x3C avant réinitialisation. Les 25 000 microsecondes concernent chaque opération Wire, pas la durée totale de la boucle. Un échec d’allocation initiale arrête volontairement le programme avec la LED allumée. Une absence d’écran produisant seulement un NACK peut ne pas lever le drapeau de dépassement. La récupération précède STOP et peut retarder sa prise en compte. Aucun watchdog ni déblocage garanti d’un bus physiquement bloqué n’est implémenté. La LED indique l’activité de la boucle, pas la sonnerie.
 
-## Hardware acceptance checklist (pending)
-Record board/library versions, power source, elapsed duration and actual results. Verify startup silence; valid date and advancing seconds; single/double/long RESET gestures; 23-to-0 and 59-to-0 wrapping; EEPROM persistence; alarm set one minute ahead; STOP silence and no restart in the same minute; automatic 60-second cutoff; edit-mode suppression; RTC battery retention. Observe at least 24 hours on USB and the intended power bank. Record LED and Serial recovery behavior during any freeze. Do not disconnect live wiring to force faults.
+## Procédure de validation matérielle — à effectuer
+Consigner les versions, l’alimentation, la durée et les résultats réels. Vérifier le silence initial, la date et les secondes, les gestes RESET, les passages 23→0 et 59→0, la conservation EEPROM, une alarme une minute à l’avance, l’arrêt par STOP sans reprise dans la même minute, l’arrêt automatique à 60 secondes, l’absence de son en réglage et la conservation de l’heure sur pile. Observer au moins 24 heures sur USB puis sur le power bank prévu. Lors d’un gel, relever l’état de la LED et les messages série. Ne pas débrancher les fils sous tension pour provoquer une panne.
 
-Potential improvements, not applied: diagnose NACK-only loss, bound recovery latency, measure SRAM headroom, validate power stability, make EEPROM writes resilient to interruption and design a verified hardware bus recovery strategy.
+## Améliorations envisagées, non appliquées
+Détecter les pertes signalées uniquement par NACK, limiter la durée de récupération, mesurer la marge SRAM, vérifier l’alimentation, rendre la sauvegarde EEPROM résistante aux coupures et définir une récupération matérielle du bus validée par des essais.

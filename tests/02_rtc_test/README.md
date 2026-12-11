@@ -1,25 +1,22 @@
-# RTC serial clock
+# Horloge DS1302
 
-## Objective and provenance
-RTC serial clock. Original code extracted from the supplied conversation; not an original on-disk historical file.
+## Objectif et provenance
+Vérifier le fonctionnement de cette étape indépendamment du réveil complet. Code original extrait de la conversation fournie, et non récupéré depuis un ancien fichier sur disque.
 
-## Components and wiring
-DS1302 and Uno. Follow the relevant rows in [wiring](../../docs/wiring.md); disconnect power before changing connections.
+## Composants et câblage
+Uno et DS1302. Suivre les lignes correspondantes du [guide de câblage](../../docs/wiring.md), alimentation débranchée.
 
-## Libraries
-Rtc by Makuna (includes ThreeWire).
+## Bibliothèques
+Rtc by Makuna, qui fournit ThreeWire.
 
-## Code explanation
-Time advances in the Serial Monitor at 9600 baud. See the sketch in this folder. Blocking delays in these historical component tests are preserved.
+## Explication, procédure et résultat attendu
+Ouvrir le fichier .ino de ce dossier dans Arduino IDE, sélectionner Uno et le bon port, compiler puis téléverser. Lire le moniteur série à 9600 bauds et vérifier la progression des secondes. Le téléversement remplace le programme installé. Les éventuels délais bloquants du code historique sont conservés.
 
-## Procedure and expected behavior
-Open the matching .ino in Arduino IDE, select Arduino Uno and your port, compile, then upload. Time advances in the Serial Monitor at 9600 baud. For buttons test each input alone and together; for the RTC observe successive seconds. This test replaces the installed alarm firmware.
+## Observations réelles
+Aucun résultat isolé pour ce programme exact ; le fonctionnement intégré a été signalé plus tard.
 
-## Actual observed behavior
-No isolated pass report for this exact sketch; later integrated operation was reported.
+## Problèmes et corrections
+Ce test historique règle l’heure de compilation à CHAQUE redémarrage. Réinstaller le programme principal après les essais.
 
-## Problems, adjustments and corrections
-This historical test sets compilation time on EVERY restart. Upload the main sketch after testing.
-
-## Final status
-Historical evidence is described above. No hardware test was performed while organizing this repository. Compilation results are in [verification](../../docs/verification.md).
+## État final
+Les confirmations historiques sont précisées ci-dessus. Aucun essai matériel nouveau n’a été effectué lors de l’organisation du dépôt. La compilation a réussi ; voir le [rapport de vérification](../../docs/verification.md).

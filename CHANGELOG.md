@@ -1,13 +1,14 @@
-# Changelog
+# Journal des modifications
 
-## Unreleased
+## Non publié
 
-Repository organization and retrospective documentation only; no historical release dates or semantic versions are asserted.
+Organisation du dépôt et documentation rétrospective ; aucune ancienne date de publication ni numérotation de version n’est revendiquée.
 
-- Recovered OLED scanner/greeting, DS1302, buzzer polarity, button and intermediate integration tests.
-- Reconstructed standalone diagnostic LED test from historical snippets.
-- Preserved latest supplied alarm implementation with EEPROM, gestures, heartbeat and OLED timeout recovery.
-- Documented confirmed ground/polarity corrections and unresolved stability investigation.
-- Added the MIT License following owner approval.
+- Extraction des tests historiques : scanner I2C, OLED, DS1302, polarité du buzzer, boutons et intégration intermédiaire.
+- Reconstitution d’un test autonome de LED à partir des fragments de diagnostic historiques.
+- Conservation du dernier programme fourni : EEPROM, gestes des boutons, LED et récupération OLED après délai I2C dépassé.
+- Documentation des corrections de masse et de polarité confirmées, et du problème de stabilité encore ouvert.
+- Ajout de la licence MIT après choix du propriétaire.
+- Traduction de toute la documentation en français à la demande du propriétaire, sans modification des programmes.
 
-Earlier references to V1.0 in conversation were project labels, not evidence of a published release.
+Les mentions V1.0 dans la conversation étaient des noms d’étape, pas la preuve d’une version publiée.

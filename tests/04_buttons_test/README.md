@@ -1,25 +1,22 @@
-# Button input and OLED
+# Boutons et écran
 
-## Objective and provenance
-Button input and OLED. Original code extracted from the supplied conversation; not an original on-disk historical file.
+## Objectif et provenance
+Vérifier le fonctionnement de cette étape indépendamment du réveil complet. Code original extrait de la conversation fournie, et non récupéré depuis un ancien fichier sur disque.
 
-## Components and wiring
-Two buttons, OLED and Uno. Follow the relevant rows in [wiring](../../docs/wiring.md); disconnect power before changing connections.
+## Composants et câblage
+Uno, deux boutons et OLED. Suivre les lignes correspondantes du [guide de câblage](../../docs/wiring.md), alimentation débranchée.
 
-## Libraries
+## Bibliothèques
 Adafruit SSD1306, Adafruit GFX Library, Adafruit BusIO, Wire.
 
-## Code explanation
-ATTENTE, STOP, RESET or STOP+RESET follows the inputs. See the sketch in this folder. Blocking delays in these historical component tests are preserved.
+## Explication, procédure et résultat attendu
+Ouvrir le fichier .ino de ce dossier dans Arduino IDE, sélectionner Uno et le bon port, compiler puis téléverser. Le programme affiche ATTENTE, STOP, RESET ou STOP+RESET. Essayer chaque bouton, puis les deux ensemble. Le téléversement remplace le programme installé. Les éventuels délais bloquants du code historique sont conservés.
 
-## Procedure and expected behavior
-Open the matching .ino in Arduino IDE, select Arduino Uno and your port, compile, then upload. ATTENTE, STOP, RESET or STOP+RESET follows the inputs. For buttons test each input alone and together; for the RTC observe successive seconds. This test replaces the installed alarm firmware.
+## Observations réelles
+L’utilisateur a confirmé le fonctionnement des boutons à l’écran.
 
-## Actual observed behavior
-User reported: button display OK.
+## Problèmes et corrections
+INPUT_PULLUP donne LOW pendant un appui. Ce test ne gère ni anti-rebond ni gestes ; STOP+RESET peut être tronqué avec la taille de texte 2.
 
-## Problems, adjustments and corrections
-INPUT_PULLUP makes a pressed button LOW. This historical test has no debounce or gesture detection; STOP+RESET may clip at text size 2.
-
-## Final status
-Historical evidence is described above. No hardware test was performed while organizing this repository. Compilation results are in [verification](../../docs/verification.md).
+## État final
+Les confirmations historiques sont précisées ci-dessus. Aucun essai matériel nouveau n’a été effectué lors de l’organisation du dépôt. La compilation a réussi ; voir le [rapport de vérification](../../docs/verification.md).

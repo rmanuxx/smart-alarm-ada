@@ -1,25 +1,22 @@
-# Buzzer polarity
+# Polarité du buzzer
 
-## Objective and provenance
-Buzzer polarity. Original code extracted from the supplied conversation; not an original on-disk historical file.
+## Objectif et provenance
+Vérifier le fonctionnement de cette étape indépendamment du réveil complet. Code original extrait de la conversation fournie, et non récupéré depuis un ancien fichier sur disque.
 
-## Components and wiring
-Three-pin active buzzer module and Uno. Follow the relevant rows in [wiring](../../docs/wiring.md); disconnect power before changing connections.
+## Composants et câblage
+Uno et module buzzer actif à trois broches. Suivre les lignes correspondantes du [guide de câblage](../../docs/wiring.md), alimentation débranchée.
 
-## Libraries
-None.
+## Bibliothèques
+Aucune bibliothèque supplémentaire.
 
-## Code explanation
-HIGH sounds for three seconds, LOW is silent for three seconds. See the sketch in this folder. Blocking delays in these historical component tests are preserved.
+## Explication, procédure et résultat attendu
+Ouvrir le fichier .ino de ce dossier dans Arduino IDE, sélectionner Uno et le bon port, compiler puis téléverser. Le programme applique HIGH pendant trois secondes puis LOW pendant trois secondes. Attendre le son pendant HIGH et le silence pendant LOW. Le téléversement remplace le programme installé. Les éventuels délais bloquants du code historique sont conservés.
 
-## Procedure and expected behavior
-Open the matching .ino in Arduino IDE, select Arduino Uno and your port, compile, then upload. HIGH sounds for three seconds, LOW is silent for three seconds. For buttons test each input alone and together; for the RTC observe successive seconds. This test replaces the installed alarm firmware.
+## Observations réelles
+L’utilisateur a explicitement confirmé le son pendant le premier intervalle HIGH.
 
-## Actual observed behavior
-User explicitly confirmed sound during the first HIGH interval.
+## Problèmes et corrections
+L’hypothèse active LOW a été corrigée. Les trois secondes appartiennent au test, pas à la durée finale de l’alarme.
 
-## Problems, adjustments and corrections
-Earlier active LOW assumption was corrected. The three-second interval belongs to this test, not the final alarm duration.
-
-## Final status
-Historical evidence is described above. No hardware test was performed while organizing this repository. Compilation results are in [verification](../../docs/verification.md).
+## État final
+Les confirmations historiques sont précisées ci-dessus. Aucun essai matériel nouveau n’a été effectué lors de l’organisation du dépôt. La compilation a réussi ; voir le [rapport de vérification](../../docs/verification.md).

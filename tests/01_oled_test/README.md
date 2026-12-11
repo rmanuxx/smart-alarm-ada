@@ -1,25 +1,22 @@
-# OLED greeting
+# Affichage OLED
 
-## Objective and provenance
-OLED greeting. Original code extracted from the supplied conversation; not an original on-disk historical file.
+## Objectif et provenance
+Vérifier le fonctionnement de cette étape indépendamment du réveil complet. Code original extrait de la conversation fournie, et non récupéré depuis un ancien fichier sur disque.
 
-## Components and wiring
-OLED and Uno. Follow the relevant rows in [wiring](../../docs/wiring.md); disconnect power before changing connections.
+## Composants et câblage
+Uno et OLED. Suivre les lignes correspondantes du [guide de câblage](../../docs/wiring.md), alimentation débranchée.
 
-## Libraries
+## Bibliothèques
 Adafruit SSD1306, Adafruit GFX Library, Adafruit BusIO, Wire.
 
-## Code explanation
-Greeting appears at 0x3C. See the sketch in this folder. Blocking delays in these historical component tests are preserved.
+## Explication, procédure et résultat attendu
+Ouvrir le fichier .ino de ce dossier dans Arduino IDE, sélectionner Uno et le bon port, compiler puis téléverser. Le programme initialise l’écran à 0x3C et affiche un message de bienvenue. Vérifier que le texte apparaît. Le téléversement remplace le programme installé. Les éventuels délais bloquants du code historique sont conservés.
 
-## Procedure and expected behavior
-Open the matching .ino in Arduino IDE, select Arduino Uno and your port, compile, then upload. Greeting appears at 0x3C. For buttons test each input alone and together; for the RTC observe successive seconds. This test replaces the installed alarm firmware.
+## Observations réelles
+Affichage réussi signalé après installation de GFX.
 
-## Actual observed behavior
-User reported successful display after installing the missing GFX library.
+## Problèmes et corrections
+Adafruit_GFX.h était absent ; installation de la bibliothèque. Les défauts de masse ultérieurs sont décrits dans le dépannage.
 
-## Problems, adjustments and corrections
-Missing Adafruit_GFX.h was resolved by library installation. Later ground faults are documented separately.
-
-## Final status
-Historical evidence is described above. No hardware test was performed while organizing this repository. Compilation results are in [verification](../../docs/verification.md).
+## État final
+Les confirmations historiques sont précisées ci-dessus. Aucun essai matériel nouveau n’a été effectué lors de l’organisation du dépôt. La compilation a réussi ; voir le [rapport de vérification](../../docs/verification.md).

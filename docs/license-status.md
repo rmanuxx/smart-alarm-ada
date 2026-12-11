@@ -1,5 +1,5 @@
-# License
+# Licence
 
-The owner selected the [MIT License](../LICENSE) and approved the repository commit plan on 2026-12-12. The copyright holder uses the existing Git name, manuel. Git identity was not changed.
+Le propriétaire a choisi la [licence MIT](../LICENSE) et approuvé le plan initial de commits le 12 décembre 2026. Le titulaire mentionné reprend le nom Git existant, manuel. L’identité Git n’a pas été modifiée.
 
-Third-party libraries retain their own licenses and are not vendored here.
+Le texte officiel MIT reste en anglais. La documentation explicative du projet est en français. Les bibliothèques tierces conservent leurs propres licences et ne sont pas intégrées au dépôt.

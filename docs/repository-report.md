@@ -1,6 +1,6 @@
-# Repository delivery report
+# Rapport du dépôt
 
-## Full file tree
+## Arborescence complète
 ```text
 arduino-smart-alarm/
   .gitignore
@@ -34,61 +34,65 @@ arduino-smart-alarm/
   tests/06_integration_test/README.md
 ```
 
-The owner selected MIT and approved the commit plan on 2026-12-12. The local repository is organized into the eight commits below. No remote or release is configured. Git identity was not modified.
-
-## File inventory
-| File | Purpose |
+## Inventaire des fichiers
+| Fichier | Rôle |
 |---|---|
-| .gitignore | Exclude build output and editor artifacts. |
-| CHANGELOG.md | Undated retrospective milestones under Unreleased. |
-| LICENSE | Owner-selected MIT License. |
-| README.md | Project overview, installation, operation, diagrams and links. |
-| docs/components.md | Bill of materials and identification uncertainty. |
-| docs/development-log.md | Chronological retrospective development and provenance. |
-| docs/implementation.md | Functions, state transitions, timing, limitations and acceptance checklist. |
-| docs/license-status.md | MIT selection and dependency license scope. |
-| docs/repository-report.md | Full file inventory, outstanding decisions, commit proposal and publishing commands. |
-| docs/troubleshooting.md | Symptoms, hypotheses, attempted fixes, evidence and unresolved issues. |
-| docs/verification.md | Toolchain versions, build results and SRAM interpretation. |
-| docs/wiring.md | Pin mapping and electrical constraints. |
-| media/photos/.gitkeep | Empty media directory placeholder; no demonstration file supplied. |
-| media/videos/.gitkeep | Empty media directory placeholder; no demonstration file supplied. |
-| src/smart_alarm/smart_alarm.ino | Latest unchanged supplied firmware. |
-| tests/00_i2c_scanner/00_i2c_scanner.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/00_i2c_scanner/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
-| tests/01_oled_test/01_oled_test.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/01_oled_test/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
-| tests/02_rtc_test/02_rtc_test.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/02_rtc_test/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
-| tests/03_buzzer_test/03_buzzer_test.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/03_buzzer_test/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
-| tests/04_buttons_test/04_buttons_test.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/04_buttons_test/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
-| tests/05_led_test/05_led_test.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/05_led_test/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
-| tests/06_integration_test/06_integration_test.ino | Standalone component/intermediate test; provenance in adjacent README. |
-| tests/06_integration_test/README.md | Objective, wiring, dependencies, procedure, historical observations and limitations. |
+| .gitignore | Exclusion des résultats de compilation et fichiers d’éditeur. |
+| CHANGELOG.md | Étapes documentées sans publication historique inventée. |
+| LICENSE | Texte officiel de la licence MIT choisie. |
+| README.md | Présentation, installation, utilisation, schémas et liens. |
+| docs/components.md | Liste du matériel et incertitudes d’identification. |
+| docs/development-log.md | Chronologie rétrospective et provenance des sources. |
+| docs/implementation.md | Fonctions, états, temporisations et procédure de validation. |
+| docs/license-status.md | Choix de licence et portée pour les dépendances. |
+| docs/repository-report.md | Inventaire, historique Git et commandes de publication. |
+| docs/troubleshooting.md | Symptômes, hypothèses, tentatives et résultats confirmés. |
+| docs/verification.md | Versions des outils, compilations et limites mémoire. |
+| docs/wiring.md | Branchements et contraintes électriques. |
+| media/photos/.gitkeep | Fichier conservant un dossier de médias vide. |
+| media/videos/.gitkeep | Fichier conservant un dossier de médias vide. |
+| src/smart_alarm/smart_alarm.ino | Dernier programme fourni, inchangé. |
+| tests/00_i2c_scanner/00_i2c_scanner.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/00_i2c_scanner/README.md | Objectif, procédure, observations et limites du test. |
+| tests/01_oled_test/01_oled_test.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/01_oled_test/README.md | Objectif, procédure, observations et limites du test. |
+| tests/02_rtc_test/02_rtc_test.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/02_rtc_test/README.md | Objectif, procédure, observations et limites du test. |
+| tests/03_buzzer_test/03_buzzer_test.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/03_buzzer_test/README.md | Objectif, procédure, observations et limites du test. |
+| tests/04_buttons_test/04_buttons_test.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/04_buttons_test/README.md | Objectif, procédure, observations et limites du test. |
+| tests/05_led_test/05_led_test.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/05_led_test/README.md | Objectif, procédure, observations et limites du test. |
+| tests/06_integration_test/06_integration_test.ino | Programme de test ; provenance dans le README adjacent. |
+| tests/06_integration_test/README.md | Objectif, procédure, observations et limites du test. |
 
-## Recovered work and remaining evidence
-The development log covers discovery, OLED/RTC/button tests, loose-ground corrections, gestures, EEPROM, seven-minute offset, active HIGH buzzer confirmation, full integration, power-bank freezing and timeout recovery. The latest supplied source supersedes earlier snippets. No photos/videos, runtime memory measurement, latest-version hardware acceptance results are available. Compilation results are in verification.md. The recovery change must not be called a confirmed freeze fix.
+## Travail récupéré et informations manquantes
+Le journal couvre les tests, les corrections de masse, les gestes, l’EEPROM, le retard de sept minutes, la polarité HIGH, l’intégration, le gel sur power bank et la récupération OLED. Le dernier fichier complet remplace les anciens fragments comme source principale. Les photos, vidéos, mesures de mémoire à l’exécution et résultats matériels de validation de cette dernière version ne sont pas disponibles. La récupération ne doit pas être présentée comme une résolution confirmée du gel.
 
-## Approved commit sequence
-1. `chore: initialize repository structure` — ignore rules and empty media folders.
-2. `test: recover OLED and I2C scanner tests` — scanner and greeting.
-3. `test: recover RTC buzzer and button tests` — original historical tests and evidence.
-4. `test: add diagnostic LED and integration tests` — explicitly reconstructed LED and historical intermediate integration.
-5. `feat: preserve supplied smart alarm implementation` — unchanged latest firmware.
-6. `docs: document wiring development and debugging` — hardware, provenance, limitations and acceptance.
-7. `docs: add project overview and verification report` — README, changelog, build results and inventory.
-8. `docs: add selected project license` — MIT and corresponding documentation updates.
+## Historique Git initial approuvé
+Le propriétaire a choisi MIT et autorisé les huit commits initiaux. Ils utilisent son identité Git existante, sans coauteur ajouté. Ils décrivent l’organisation actuelle du dépôt, sans antidater le développement.
 
-These are present-day repository organization commits, not historical development timestamps. They use the existing user Git identity without co-author trailers.
+| Commit | Contenu |
+|---|---|
+| f2e84aa | Structure initiale et dossiers de médias |
+| 182aec0 | Tests OLED et scanner I2C |
+| 0ff197b | Tests RTC, buzzer et boutons |
+| 74c1e19 | Diagnostic LED et intégration intermédiaire |
+| 3c22625 | Programme complet fourni |
+| 80f9b9c | Câblage, historique et dépannage |
+| 1f61e9b | Rapport et vérification |
+| fad7ade | Licence MIT, présentation et journal des modifications |
 
-## Publication commands — not executed
-Publication requires separate explicit authorization. To publish, create an empty GitHub repository, then run from this local repository:
+Les messages historiques de ces commits sont conservés en anglais. La traduction française est une modification documentaire ultérieure ; elle ne réécrit pas l’historique. Aucun programme Arduino n’a été modifié.
+
+## Publication GitHub
+Le dépôt local possède une adresse origin. Une tentative d’accès à l’adresse prévue a renvoyé 404 : l’existence du dépôt distant et les droits d’accès restent à vérifier. Aucune publication réussie n’est confirmée ici.
+
+Créer d’abord un dépôt GitHub vide dans le compte souhaité, sans ajouter de README, licence ou .gitignore. Après autorisation de publication, depuis ce dossier :
 ```sh
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/arduino-smart-alarm.git
+git remote set-url origin https://github.com/VOTRE_COMPTE/arduino-smart-alarm.git
 git push -u origin main
 ```
-Replace YOUR_USERNAME with the intended account. Review repository visibility before creating it. These commands do not create a GitHub repository themselves.
+Remplacer VOTRE_COMPTE par le propriétaire réel et vérifier la visibilité du dépôt. Ces commandes ne créent pas le dépôt distant. Si origin n’existe pas, utiliser git remote add au lieu de git remote set-url.

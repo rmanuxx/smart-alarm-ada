@@ -1,25 +1,22 @@
-# OLED, RTC and buttons integration
+# Intégration intermédiaire
 
-## Objective and provenance
-OLED, RTC and buttons integration. Original code extracted from the supplied conversation; not an original on-disk historical file.
+## Objectif et provenance
+Vérifier le fonctionnement de cette étape indépendamment du réveil complet. Code original extrait de la conversation fournie, et non récupéré depuis un ancien fichier sur disque.
 
-## Components and wiring
-OLED, DS1302, two buttons and Uno. Follow the relevant rows in [wiring](../../docs/wiring.md); disconnect power before changing connections.
+## Composants et câblage
+Uno, OLED, DS1302 et deux boutons. Suivre les lignes correspondantes du [guide de câblage](../../docs/wiring.md), alimentation débranchée.
 
-## Libraries
+## Bibliothèques
 Adafruit SSD1306, Adafruit GFX Library, Adafruit BusIO, Wire, Rtc by Makuna.
 
-## Code explanation
-Date/time and button status appear; seconds advance. See the sketch in this folder. Blocking delays in these historical component tests are preserved.
+## Explication, procédure et résultat attendu
+Ouvrir le fichier .ino de ce dossier dans Arduino IDE, sélectionner Uno et le bon port, compiler puis téléverser. Vérifier la date, l’heure, la progression des secondes et les libellés des deux boutons. Le téléversement remplace le programme installé. Les éventuels délais bloquants du code historique sont conservés.
 
-## Procedure and expected behavior
-Open the matching .ino in Arduino IDE, select Arduino Uno and your port, compile, then upload. Date/time and button status appear; seconds advance. For buttons test each input alone and together; for the RTC observe successive seconds. This test replaces the installed alarm firmware.
+## Observations réelles
+Aucune validation complète pour ce programme exact. Un fonctionnement général a été signalé plus tard, suivi du gel sur power bank.
 
-## Actual observed behavior
-No complete checklist pass for this exact sketch. Later user reported general operation, then power-bank freezing.
+## Problèmes et corrections
+Cette étape historique exclut buzzer, EEPROM et interface par gestes. Utiliser le programme principal pour la validation complète.
 
-## Problems, adjustments and corrections
-Historical intermediate integration excludes buzzer, EEPROM and gesture UI. Use the main sketch for full integration acceptance.
-
-## Final status
-Historical evidence is described above. No hardware test was performed while organizing this repository. Compilation results are in [verification](../../docs/verification.md).
+## État final
+Les confirmations historiques sont précisées ci-dessus. Aucun essai matériel nouveau n’a été effectué lors de l’organisation du dépôt. La compilation a réussi ; voir le [rapport de vérification](../../docs/verification.md).

@@ -1,22 +1,22 @@
-# Wiring
+# Câblage
 
-| Component pin | Uno connection |
+| Broche du composant | Connexion Arduino Uno |
 |---|---|
 | OLED SDA | A4 |
 | OLED SCK/SCL | A5 |
-| OLED VDD | 3.3 V |
+| OLED VDD | 3,3 V |
 | OLED GND | GND |
 | DS1302 CLK | D5 |
 | DS1302 DAT | D6 |
 | DS1302 RST/CE | D7 |
 | DS1302 VCC / GND | 5 V / GND |
-| STOP button | D2 to GND |
-| RESET UI button | D3 to GND |
-| Active buzzer S / + / - | D8 / 5 V / GND |
-| Diagnostic LED | LED_BUILTIN (Uno D13) |
+| Bouton STOP | D2 vers GND |
+| Bouton RESET de l’interface | D3 vers GND |
+| Buzzer actif S / + / − | D8 / 5 V / GND |
+| LED de diagnostic | LED_BUILTIN, soit D13 sur Uno |
 
-Buttons use INPUT_PULLUP. RESET here is a UI input, distinct from the board's hardware reset button. ThreeWire argument order is DAT, CLK, RST: (6, 5, 7). DS1302 does not share the OLED I2C bus.
+Les boutons utilisent INPUT_PULLUP : LOW signifie appuyé. RESET désigne ici le bouton de l’interface et non celui qui redémarre physiquement la carte. ThreeWire reçoit les arguments dans l’ordre DAT, CLK, RST : (6, 5, 7). Le DS1302 ne partage pas le bus I2C de l’OLED.
 
-Disconnect USB/power before wiring. Keep 3.3 V and 5 V rails separate and grounds common. Check split breadboard rails and secure loose ground wires. Use the confirmed three-pin active HIGH buzzer module; do not substitute a bare buzzer as a GPIO load without assessing its current and driver requirements.
+Débrancher l’alimentation avant toute modification. Séparer les rails 3,3 V et 5 V, avec une masse commune. Vérifier les éventuelles coupures au milieu des rails de la breadboard et fixer les fils GND. Employer le module buzzer à trois broches confirmé actif HIGH. Le remplacement par un buzzer nu nécessite de vérifier le courant et le circuit de commande.
 
-The OLED operated at 3.3 V, but its exact module voltage tolerance and I2C level compatibility were not established from the photos. A working display is not proof of 5 V tolerance. Confirm module specifications and use suitable level translation when needed. Verify the RTC battery type against the actual module and any charging circuit; no battery charging configuration is enabled by this sketch.
+L’OLED a fonctionné sous 3,3 V, mais la tolérance exacte du module et la compatibilité des niveaux I2C n’ont pas été établies à partir des photos. Un affichage fonctionnel ne prouve pas la tolérance au 5 V. Vérifier les spécifications et prévoir une adaptation des niveaux si nécessaire. Choisir la pile du RTC selon le module et son éventuel circuit de charge ; le programme n’active aucune configuration de charge de la pile.

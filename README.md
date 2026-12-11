@@ -1,79 +1,79 @@
-# Arduino Smart Alarm
+# Réveil Arduino Smart Alarm
 
-A breadboard alarm clock developed incrementally on Arduino Uno with a DS1302, I2C OLED and active buzzer. This repository records the actual component tests, UI development and debugging journey.
+Un réveil réalisé progressivement sur breadboard avec un Arduino Uno, une horloge DS1302, un écran OLED I2C et un buzzer actif. Ce dépôt retrace les tests de composants, la création de l’interface et les recherches de panne du projet.
 
-**Status:** latest supplied implementation preserved; sustained stability after OLED recovery changes is not yet confirmed. No new hardware validation is claimed.
+**État du projet :** dernière version fournie conservée à l’identique. Les huit programmes ont compilé pour Uno. La stabilité prolongée après ajout de la récupération OLED reste à confirmer sur le montage.
 
-## Objectives and features
-Display date and time, configure a daily alarm with two buttons, retain alarm settings in EEPROM and retain RTC time with a backup battery. The latest sketch adds a loop heartbeat and I2C timeout recovery. Sound alternates every 500 ms with a 60-second cutoff.
+## Objectifs et fonctionnalités
+Afficher la date et l’heure, régler une alarme quotidienne avec deux boutons et conserver son réglage dans l’EEPROM. La pile du RTC permet de conserver l’heure. Le programme comporte une LED de diagnostic et une tentative de récupération après expiration du délai I2C. La sonnerie alterne 500 ms de son et 500 ms de silence, avec un arrêt automatique après 60 secondes.
 
-## Hardware and software
-See [bill of materials](docs/components.md) and [complete wiring](docs/wiring.md). Target: Arduino Uno, OLED 128 x 64 at 0x3C, DS1302 and three-pin active HIGH buzzer.
+## Matériel et logiciels
+Voir la [liste des composants](docs/components.md) et le [guide de câblage](docs/wiring.md). Le montage utilise un Uno, un OLED 128 × 64 à l’adresse 0x3C, un DS1302 et un buzzer actif à trois broches commandé par HIGH.
 
-Install Arduino IDE with Arduino AVR Boards and libraries Adafruit SSD1306, Adafruit GFX Library, Adafruit BusIO and Rtc by Makuna. Wire and EEPROM come with the board core. Required Wire APIs include setWireTimeout/getWireTimeoutFlag/clearWireTimeoutFlag; SSD1306 must support the four-argument begin call. See [verification](docs/verification.md) for actual local versions and build results.
+Installer Arduino IDE, Arduino AVR Boards et les bibliothèques Adafruit SSD1306, Adafruit GFX Library, Adafruit BusIO et Rtc by Makuna. Wire et EEPROM sont fournies avec le cœur AVR. Wire doit proposer setWireTimeout, getWireTimeoutFlag et clearWireTimeoutFlag ; SSD1306 doit accepter les quatre paramètres de begin. Les versions réellement compilées figurent dans le [rapport de vérification](docs/verification.md).
 
-| Connection | Uno |
+| Connexion | Arduino Uno |
 |---|---|
-| OLED SDA / SCL / VDD / GND | A4 / A5 / 3.3 V / GND |
+| OLED SDA / SCL / VDD / GND | A4 / A5 / 3,3 V / GND |
 | RTC CLK / DAT / RST / VCC / GND | D5 / D6 / D7 / 5 V / GND |
-| STOP / RESET buttons | D2 / D3, each to GND |
+| Boutons STOP / RESET | D2 / D3, chacun relié à GND lors de l’appui |
 | Buzzer S / VCC / GND | D8 / 5 V / GND |
-| Heartbeat | LED_BUILTIN |
+| LED de diagnostic | LED_BUILTIN |
 
 ## Architecture
 ```mermaid
 flowchart LR
-  RTC[DS1302] -->|ThreeWire| UNO[Arduino Uno]
-  Buttons[STOP and RESET] --> UNO
-  UNO -->|I2C| OLED[SSD1306]
-  UNO --> Buzzer[Active HIGH buzzer]
-  UNO <--> EEPROM[Alarm settings]
-  UNO --> LED[Loop heartbeat]
+  RTC[Horloge DS1302] -->|ThreeWire| UNO[Arduino Uno]
+  Boutons[STOP et RESET] --> UNO
+  UNO -->|I2C| OLED[Écran SSD1306]
+  UNO --> Buzzer[Buzzer actif HIGH]
+  UNO <--> EEPROM[Réglage de l’alarme]
+  UNO --> LED[Activité de la boucle]
 ```
 
 ```mermaid
 stateDiagram-v2
-  [*] --> Clock
-  Clock --> Hours: double RESET
-  Hours --> Minutes: double RESET
-  Minutes --> Hours: double RESET
-  Hours --> Clock: long RESET / save
-  Minutes --> Clock: long RESET / save
-  Clock --> Ringing: matching unhandled minute
-  Ringing --> Clock: STOP or 60 seconds
-  Ringing --> Hours: double RESET / silence
+  [*] --> Horloge
+  Horloge --> Heures: double appui RESET
+  Heures --> Minutes: double appui RESET
+  Minutes --> Heures: double appui RESET
+  Heures --> Horloge: appui long / sauvegarde
+  Minutes --> Horloge: appui long / sauvegarde
+  Horloge --> Sonnerie: minute correspondante non traitée
+  Sonnerie --> Horloge: STOP ou 60 secondes
+  Sonnerie --> Heures: double appui RESET / silence
 ```
 
-Single RESET increments the selected field. Long RESET means 1.5 seconds. STOP silences the alarm. RESET is a UI button, not the board's physical reset. Full function/state details and acceptance procedure: [implementation](docs/implementation.md).
+Un appui simple sur RESET incrémente la valeur sélectionnée. Un appui long dure au moins 1,5 seconde. STOP coupe la sonnerie. Le bouton RESET du montage est une entrée de l’interface, distincte du bouton de réinitialisation physique de la carte. Voir le [fonctionnement détaillé](docs/implementation.md).
 
-## Installation and use
-1. With power disconnected, assemble the verified pin mapping and check module voltage compatibility.
-2. Install dependencies and select Arduino Uno and the actual serial port.
-3. Open src/smart_alarm/smart_alarm.ino; compile and upload. Ensure the computer date/time is correct before compilation.
-4. Double-press RESET to edit hours, single-press to increment, double-press to switch minutes, then hold RESET to save and return.
-5. Set an alarm one minute ahead and follow the [acceptance checklist](docs/implementation.md). Serial Monitor at 9600 baud is optional for logs.
+## Installation et utilisation
+1. Couper l’alimentation, câbler les composants et vérifier leur compatibilité électrique.
+2. Installer les dépendances, puis sélectionner Arduino Uno et le port de la carte.
+3. Ouvrir src/smart_alarm/smart_alarm.ino, compiler et téléverser. Vérifier la date et l’heure de l’ordinateur avant compilation.
+4. Faire un double appui sur RESET pour régler les heures, puis des appuis simples pour incrémenter. Faire un double appui pour passer aux minutes et maintenir RESET pour enregistrer et revenir à l’horloge.
+5. Programmer l’alarme une minute à l’avance et suivre la [procédure de validation](docs/implementation.md). Le moniteur série à 9600 bauds permet de lire les messages de diagnostic.
 
-## Component tests
-- [I2C scanner](tests/00_i2c_scanner)
-- [OLED greeting](tests/01_oled_test)
-- [DS1302 clock](tests/02_rtc_test)
-- [Buzzer polarity](tests/03_buzzer_test)
-- [Buttons and OLED](tests/04_buttons_test)
-- [Diagnostic LED](tests/05_led_test)
-- [Intermediate integration](tests/06_integration_test)
+## Tests des composants
+- [Scanner I2C](tests/00_i2c_scanner)
+- [Affichage OLED](tests/01_oled_test)
+- [Horloge DS1302](tests/02_rtc_test)
+- [Polarité du buzzer](tests/03_buzzer_test)
+- [Boutons et OLED](tests/04_buttons_test)
+- [LED de diagnostic](tests/05_led_test)
+- [Intégration intermédiaire](tests/06_integration_test)
 
-Each sketch replaces the firmware on upload. Historical tests retain their original behavior; the RTC test overwrites time on every restart. LED standalone test is reconstructed. Full system integration uses the main sketch.
+Chaque téléversement remplace le programme présent sur la carte. Les tests historiques conservent leur comportement d’origine : celui du RTC remet l’heure de compilation à chaque démarrage. Le test LED autonome est reconstitué. La validation de l’ensemble du réveil utilise le programme principal.
 
-## Development and technical challenges
-The [retrospective log](docs/development-log.md) tracks component identification, independent tests, UI/EEPROM integration and debugging. [Troubleshooting](docs/troubleshooting.md) distinguishes confirmed loose-ground corrections and HIGH buzzer polarity from unverified synchronization and freeze recovery outcomes. [Changelog](CHANGELOG.md) records repository milestones without invented releases.
+## Développement et difficultés rencontrées
+Le [journal rétrospectif](docs/development-log.md) retrace l’identification du matériel, les essais, l’interface, l’EEPROM et le diagnostic. Le [guide de dépannage](docs/troubleshooting.md) distingue les mauvais contacts de masse et la polarité HIGH confirmés des résultats encore non vérifiés pour la synchronisation et le blocage. Le [journal des modifications](CHANGELOG.md) ne présente aucune publication historique fictive.
 
-## Repository structure
+## Organisation du dépôt
 ```text
 arduino-smart-alarm/
-  tests/00_i2c_scanner/ ... 06_integration_test/  (matching .ino + README each)
+  tests/00_i2c_scanner/ ... 06_integration_test/  (.ino et README par dossier)
   src/smart_alarm/smart_alarm.ino
-  docs/  wiring, components, troubleshooting, development-log,
-         implementation, verification, license-status, repository-report
+  docs/  câblage, composants, dépannage, historique,
+         fonctionnement, vérification, licence et inventaire
   media/photos/.gitkeep
   media/videos/.gitkeep
   README.md
@@ -81,13 +81,13 @@ arduino-smart-alarm/
   LICENSE
   .gitignore
 ```
-Licensed under the MIT License. See [file inventory and commit plan](docs/repository-report.md).
+L’[inventaire complet](docs/repository-report.md) décrit chaque fichier et les étapes de publication.
 
-## Demonstration
-Photos and videos have not been supplied as files. The media folders are placeholders; no simulated images or fabricated demonstrations are included.
+## Démonstration
+Aucune photo ni vidéo n’a été fournie sous forme de fichier. Les dossiers media sont réservés aux futures démonstrations ; ils ne contiennent aucune démonstration simulée.
 
-## Known limitations and future improvements
-Power-bank freezing has not been conclusively resolved by hardware evidence. Supply integrity and exact OLED electrical compatibility need checking. Recovery handles timeout flags, not every OLED failure. Alarm suppression is not persisted across reset; there is no snooze, alarm-disable UI, watchdog or automatic edit timeout. Potential improvements are listed separately in [implementation](docs/implementation.md) and have not been applied to the supplied source.
+## Limites et améliorations possibles
+Le blocage sur power bank n’a pas de résolution confirmée par un essai prolongé. L’alimentation et la compatibilité électrique exacte de l’OLED restent à vérifier. La récupération traite les délais I2C dépassés, sans couvrir toutes les pannes d’écran. La minute déjà traitée n’est pas conservée après redémarrage. Il n’y a ni snooze, ni commande de désactivation de l’alarme, ni watchdog, ni sortie automatique du réglage après inactivité. Les [améliorations envisagées](docs/implementation.md) n’ont pas été appliquées au programme fourni.
 
-## License
-[MIT License](LICENSE), selected by the owner. See [license details](docs/license-status.md). Third-party dependency licenses remain applicable.
+## Licence
+[Licence MIT](LICENSE), choisie par le propriétaire. Son texte officiel est conservé en anglais. Les bibliothèques tierces gardent leurs licences respectives ; voir les [précisions](docs/license-status.md).

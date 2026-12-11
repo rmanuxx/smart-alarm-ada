@@ -1,15 +1,15 @@
-# Bill of materials
+# Liste des composants
 
-| Quantity | Component | Purpose / evidence |
+| Quantité | Composant | Rôle et informations disponibles |
 |---|---|---|
-| 1 | Arduino Uno | Controller; target arduino:avr:uno |
-| 1 | 128 x 64 I2C OLED | SSD1306 library, address 0x3C; exact module electrical specification unconfirmed |
-| 1 | DS1302 module with suitable backup battery | Retain clock; three-wire interface |
-| 1 | Three-pin active buzzer module | Confirmed HIGH activation |
-| 2 | Momentary buttons | STOP and RESET UI input |
-| 1 | Breadboard | Solderless assembly |
-| As needed | Jumper wires | Signals and separate power rails |
-| 1 | USB cable and suitable power source | USB supply; power bank used during freeze investigation |
-| Built in | LED and EEPROM | Diagnostic heartbeat and alarm persistence |
+| 1 | Arduino Uno | Contrôleur ; cible arduino:avr:uno |
+| 1 | OLED I2C 128 × 64 | Bibliothèque SSD1306, adresse 0x3C ; caractéristiques électriques exactes non confirmées |
+| 1 | Module DS1302 et pile adaptée | Conservation de l’heure ; liaison à trois fils |
+| 1 | Module buzzer actif à trois broches | Activation par HIGH confirmée |
+| 2 | Boutons poussoirs | STOP et RESET de l’interface |
+| 1 | Breadboard | Montage sans soudure |
+| Selon montage | Fils Dupont | Signaux et distribution des alimentations |
+| 1 | Câble USB et alimentation adaptée | Alimentation USB ; power bank utilisé pendant le diagnostic |
+| Intégrées | LED et EEPROM | Activité de la boucle et conservation de l’alarme |
 
-No verified manufacturer part numbers, prices or battery model are available. Photos and videos were not included with the pasted text.
+Les références fabricant, les prix et le modèle exact de pile ne sont pas confirmés. Les photos et vidéos mentionnées dans la conversation ne figuraient pas dans les fichiers texte fournis.

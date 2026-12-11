@@ -1,25 +1,22 @@
-# Loop activity indicator
+# LED de diagnostic
 
-## Objective and provenance
-Loop activity indicator. Reconstructed standalone wrapper around the historical LED statements.
+## Objectif et provenance
+Vérifier le fonctionnement de cette étape indépendamment du réveil complet. Test autonome reconstitué à partir des fragments historiques de diagnostic LED.
 
-## Components and wiring
-Uno built-in LED. Follow the relevant rows in [wiring](../../docs/wiring.md); disconnect power before changing connections.
+## Composants et câblage
+Uno et sa LED intégrée. Suivre les lignes correspondantes du [guide de câblage](../../docs/wiring.md), alimentation débranchée.
 
-## Libraries
-None.
+## Bibliothèques
+Aucune bibliothèque supplémentaire.
 
-## Code explanation
-LED L changes state every 500 ms. See the sketch in this folder. Blocking delays in these historical component tests are preserved.
+## Explication, procédure et résultat attendu
+Ouvrir le fichier .ino de ce dossier dans Arduino IDE, sélectionner Uno et le bon port, compiler puis téléverser. La LED L change d’état toutes les 500 ms grâce à millis(), sans delay(). Observer plusieurs cycles. Le téléversement remplace le programme installé. Les éventuels délais bloquants du code historique sont conservés.
 
-## Procedure and expected behavior
-Open the matching .ino in Arduino IDE, select Arduino Uno and your port, compile, then upload. LED L changes state every 500 ms. For buttons test each input alone and together; for the RTC observe successive seconds. This test replaces the installed alarm firmware.
+## Observations réelles
+Aucun résultat physique fourni pour ce test de diagnostic.
 
-## Actual observed behavior
-No physical result supplied for the diagnostic LED test.
+## Problèmes et corrections
+Programme autonome reconstitué à partir des instructions historiques de setup et loop. La LED ne prouve pas la justesse du RTC.
 
-## Problems, adjustments and corrections
-Reconstructed from historical setup/loop snippets; no standalone original was supplied. LED activity is not proof of RTC accuracy.
-
-## Final status
-Historical evidence is described above. No hardware test was performed while organizing this repository. Compilation results are in [verification](../../docs/verification.md).
+## État final
+Les confirmations historiques sont précisées ci-dessus. Aucun essai matériel nouveau n’a été effectué lors de l’organisation du dépôt. La compilation a réussi ; voir le [rapport de vérification](../../docs/verification.md).

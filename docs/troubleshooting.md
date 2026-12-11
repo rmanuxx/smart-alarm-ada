@@ -1,81 +1,81 @@
-# Troubleshooting
+# Dépannage
 
-## Missing GFX header
+## Bibliothèque GFX absente
 
-Problem and symptoms: Compilation reported Adafruit_GFX.h missing.
+**Problème et symptômes :** Compilation impossible : Adafruit_GFX.h introuvable.
 
-Possible causes: Library absent.
+**Causes possibles :** Bibliothèque manquante.
 
-Diagnostic procedure: Inspect Library Manager and compile OLED test.
+**Diagnostic :** Vérifier le gestionnaire de bibliothèques puis compiler le test OLED.
 
-Attempted solutions: Installed GFX and dependencies.
+**Tentatives de correction :** Installation de GFX et de ses dépendances.
 
-Confirmed solution/evidence: User subsequently reported OLED working.
+**Confirmation disponible :** L’utilisateur a ensuite confirmé l’affichage.
 
-Final status: Resolved historically.
+**État final :** Résolu dans l’historique.
 
-Lesson: Install actual dependencies before debugging wiring.
+**Enseignement :** Installer les dépendances avant de rechercher une panne de câblage.
 
-## OLED blackout / ground contacts
+## Écran noir et mauvais contacts de masse
 
-Problem and symptoms: Display stopped and user reported loose or incorrect GND.
+**Problème et symptômes :** Extinction de l’écran ; GND incorrect ou mobile signalé.
 
-Possible causes: Intermittent common ground.
+**Causes possibles :** Masse commune intermittente.
 
-Diagnostic procedure: Power off, inspect continuity and secure connections.
+**Diagnostic :** Couper l’alimentation, vérifier la continuité et fixer les connexions.
 
-Attempted solutions: Ground connection corrected, twice in the conversation.
+**Tentatives de correction :** Correction du GND à deux reprises.
 
-Confirmed solution/evidence: User identified the GND faults.
+**Confirmation disponible :** L’utilisateur a identifié les défauts de masse.
 
-Final status: Those faults confirmed; later freezing is separate.
+**État final :** Ces défauts sont confirmés ; le gel ultérieur reste un problème distinct.
 
-Lesson: Software changes cannot repair loose contacts.
+**Enseignement :** Une modification logicielle ne répare pas un fil instable.
 
-## Seven-minute RTC offset
+## Retard de sept minutes
 
-Problem and symptoms: User reported seven minutes slow.
+**Problème et symptômes :** Heure affichée avec sept minutes de retard.
 
-Possible causes: Valid stale RTC time bypassed validity-only synchronization.
+**Causes possibles :** Une heure valide mais ancienne échappait au contrôle de validité seul.
 
-Diagnostic procedure: Compare date/time with the build computer and inspect initialization.
+**Diagnostic :** Comparer au PC de compilation et examiner l’initialisation.
 
-Attempted solutions: Set compilation time when invalid or earlier than build time.
+**Tentatives de correction :** Régler sur l’heure de compilation si invalide ou antérieure à celle-ci.
 
-Confirmed solution/evidence: No measured corrected offset supplied.
+**Confirmation disponible :** Aucune mesure du décalage après correction fournie.
 
-Final status: Adjustment implemented; precision unverified.
+**État final :** Modification présente ; précision non vérifiée.
 
-Lesson: Compilation time includes build/upload delay and is not network synchronization.
+**Enseignement :** L’heure de compilation inclut le retard de compilation et de transfert, sans synchronisation réseau.
 
-## Buzzer polarity and blackout
+## Polarité du buzzer et écran noir
 
-Problem and symptoms: Buzzer sounded while OLED remained dark.
+**Problème et symptômes :** Sonnerie alors que l’écran restait noir.
 
-Possible causes: Wrong assumed polarity, supply load or contact problems.
+**Causes possibles :** Polarité supposée incorrecte, charge sur l’alimentation ou contacts.
 
-Diagnostic procedure: Isolate buzzer and run HIGH/LOW test.
+**Diagnostic :** Isoler le buzzer et exécuter le test HIGH/LOW.
 
-Attempted solutions: Switched to three-pin module; corrected HIGH/LOW constants.
+**Tentatives de correction :** Passage au module à trois broches et correction des constantes.
 
-Confirmed solution/evidence: User confirmed HIGH produces sound.
+**Confirmation disponible :** L’utilisateur a confirmé que HIGH déclenche le son.
 
-Final status: Polarity resolved; blackout electrical cause not conclusively isolated.
+**État final :** Polarité résolue ; cause électrique de l’écran noir non isolée avec certitude.
 
-Lesson: Three seconds describes polarity test intervals, not final alarm duration.
+**Enseignement :** Les trois secondes concernent le test de polarité, pas la durée finale de l’alarme.
 
-## Power-bank freeze
+## Gel sur power bank
 
-Problem and symptoms: Time stopped updating; restart restored current time.
+**Problème et symptômes :** L’heure cesse d’avancer ; le redémarrage rétablit l’heure actuelle.
 
-Possible causes: I2C blocking, unstable supply, contacts or other program stall; serial-port explanation unconfirmed.
+**Causes possibles :** Blocage I2C, alimentation, contacts ou autre arrêt du programme ; rôle du port série non confirmé.
 
-Diagnostic procedure: Observe LED L during freeze, compare stable USB supply, inspect wiring and recovery logs.
+**Diagnostic :** Observer la LED L, comparer à une alimentation USB stable et consulter les messages de récupération.
 
-Attempted solutions: Heartbeat, 25 ms Wire timeout, OLED reinitialization with one-second retry pacing.
+**Tentatives de correction :** LED d’activité, délai Wire de 25 ms et récupération OLED avec une seconde entre tentatives.
 
-Confirmed solution/evidence: No sustained hardware result after latest patch.
+**Confirmation disponible :** Aucun résultat prolongé fourni après le dernier correctif.
 
-Final status: Open.
+**État final :** Non résolu par une preuve matérielle.
 
-Lesson: RTC continuing to count is suggested, not proven, by current time after reset.
+**Enseignement :** Le retour à l’heure actuelle suggère que le RTC continue de compter, sans le démontrer à lui seul.

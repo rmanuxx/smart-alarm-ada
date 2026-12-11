@@ -1,19 +1,19 @@
-# Retrospective development log
+# Journal rétrospectif du développement
 
-These stages follow the supplied conversation, not dated releases. Statements from earlier assistant replies are not treated as test evidence.
+Les étapes suivent l’ordre de la conversation fournie, sans dates de publication inventées. Les affirmations des anciennes réponses de l’assistant ne constituent pas à elles seules des preuves de validation.
 
-1. Planned a breadboard alarm with OLED, RTC and buzzer. Initial DS1307/DS3231 guesses were superseded by DS1302 pin identification.
-2. Scanned I2C and displayed a greeting. User confirmed detection and display success after the missing GFX dependency was installed.
-3. Connected DS1302 on D5/D6/D7, printed time and combined clock/date with OLED.
-4. Added STOP and RESET inputs and investigated faulty ground wiring. User explicitly reported correcting a GND connection.
-5. Tested button labels independently; user confirmed the display/buttons worked. A second loose GND caused intermittent OLED blackout and was reported corrected.
-6. Developed hour/minute editing with single, double and long presses, debounce and EEPROM storage.
-7. User reported time seven minutes behind. Compilation-time synchronization was proposed to correct a valid but stale RTC value; no measured final offset is available.
-8. Investigated buzzer sound with OLED blackout. Switched from a two-pin buzzer to the three-pin module. User confirmed HIGH sounds during the first three-second test interval, correcting an earlier LOW assumption.
-9. Integrated the daily alarm, STOP suppression, 500 ms sound cadence and 60 s cutoff. User reported everything working; this was not a recorded full acceptance checklist.
-10. User subsequently reported frozen time on a power bank and current time returning after restart. Serial Monitor closure was a hypothesis, not an established cause. Supply, contacts and I2C blocking remained candidates.
-11. Added diagnostic LED snippets, then proposed I2C timeout and OLED recovery. No resulting physical validation was recorded in the conversation.
-12. Latest user-supplied full source includes timeout before OLED initialization, four-argument display.begin, retry pacing, heartbeat and direct two-digit printing. It is preserved byte-for-byte in src. Its sustained hardware stability remains unverified.
+1. Préparation d’un réveil sur breadboard avec écran, horloge et buzzer. Les premières hypothèses DS1307/DS3231 ont été remplacées par le DS1302 après identification des broches.
+2. Détection I2C et affichage d’un message. L’utilisateur a confirmé la détection puis l’affichage après installation de la bibliothèque GFX manquante.
+3. Connexion du DS1302 sur D5/D6/D7, lecture série de l’heure, puis affichage de la date et de l’heure sur OLED.
+4. Ajout des boutons STOP et RESET et recherche d’un défaut de masse. L’utilisateur a signalé avoir corrigé un mauvais branchement GND.
+5. Test indépendant des libellés des boutons : fonctionnement confirmé. Une seconde masse mobile a provoqué une extinction intermittente de l’écran ; sa correction a été signalée.
+6. Réglage des heures et minutes avec appuis simples, doubles et longs, anti-rebond et sauvegarde EEPROM.
+7. Retard de sept minutes signalé. Proposition de mise à l’heure à partir de la compilation pour corriger une heure valide mais ancienne ; aucune mesure du décalage final disponible.
+8. Recherche de la cause d’une sonnerie accompagnée d’un écran noir. Passage du buzzer à deux broches au module à trois broches. L’utilisateur a confirmé le son pendant les trois secondes à HIGH, corrigeant l’hypothèse active LOW.
+9. Intégration de l’alarme quotidienne, de STOP, de l’alternance de 500 ms et de l’arrêt à 60 secondes. L’utilisateur a indiqué que tout fonctionnait, sans compte rendu détaillé de tous les critères.
+10. Signalement ultérieur d’un gel de l’heure sur power bank, avec retour à l’heure actuelle après redémarrage. La fermeture du moniteur série était une hypothèse, pas une cause démontrée. Alimentation, contacts et blocage I2C restaient à examiner.
+11. Ajout de fragments de diagnostic par LED, puis proposition d’un délai maximal I2C et d’une récupération OLED. Aucun résultat physique après cette modification n’était consigné.
+12. Le dernier programme complet fourni contient le délai I2C avant initialisation OLED, begin à quatre paramètres, l’espacement des tentatives, la LED et l’affichage direct à deux chiffres. Il est conservé à l’identique dans src. Sa stabilité prolongée reste à valider.
 
-## Source provenance
-Sources: user-pasted project conversation, repository master prompt, and subsequent complete sketch. The shared web conversation was inaccessible. Component sketches were extracted from the pasted conversation; LED test is explicitly reconstructed. The locally discovered Wokwi sketch uses DS1307 and was excluded. Source filenames and private local paths are intentionally not included. No historical Git repository was found or modified.
+## Provenance
+Sources : conversation collée par l’utilisateur, consignes d’organisation du dépôt et programme complet fourni ensuite. Le partage Web était inaccessible. Les tests ont été extraits de la conversation ; le programme autonome de LED est explicitement reconstitué. Un programme Wokwi local utilisant un DS1307 a été exclu. Aucun dépôt Git historique n’a été retrouvé ou modifié. Les chemins locaux privés ne sont pas reproduits ici.
