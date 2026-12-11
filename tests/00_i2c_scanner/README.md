@@ -1,0 +1,3 @@
+# Historical I2C scanner
+
+Objective: detect the OLED address before drawing pixels. Components: Uno and OLED; use [wiring](../../docs/wiring.md). Library: built-in Wire. The original conversation sketch probes addresses 1–126 every three seconds. Upload and open Serial Monitor at 9600 baud. Expected: a detected address, with the OLED still black. Observed: user reported device detected; the supplied master prompt confirms 0x3C. No scanner-specific correction was reported. Status: historical communication success; no new hardware test. See [verification](../../docs/verification.md) for compilation.
